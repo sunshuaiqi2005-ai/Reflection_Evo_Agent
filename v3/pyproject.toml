@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aggregated-experience-agent"
+version = "0.3.0"
+description = "Single-content experience consolidation, hierarchical sampling and in-place reflection"
+requires-python = ">=3.9"
+dependencies = ["alfworld==0.4.2", "textworld[pddl]==1.7.0", "numpy>=1.24,<2", "spacy==3.7.5", "PyYAML>=6,<7", "tokenizers>=0.21,<0.23"]
+
+[project.scripts]
+experience-agent = "experience_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

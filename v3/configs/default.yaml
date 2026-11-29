@@ -1,0 +1,45 @@
+seed: 42
+scope: alfworld_text
+data_root: assets/alfworld/json_2.1.1
+tasks: data/tasks.json
+tokenizer: assets/tokenizer/tokenizer.json
+model:
+  url: http://127.0.0.1:11434
+  name: qwen14b-local
+  embedding: embeddinggemma
+  timeout: 1800
+  batch_size: 128
+  keep_alive: 2m
+  roles:
+    selector: {context: 8192, output: 1536, temperature: 0.2}
+    planner: {context: 8192, output: 1024, temperature: 0.7}
+    actor: {context: 8192, output: 64, temperature: 0.7}
+    compressor: {context: 16384, output: 1536, temperature: 0.2}
+    reflector: {context: 8192, output: 1536, temperature: 0.2}
+    evaluator: {context: 16384, output: 4096, temperature: 0.2}
+    writer: {context: 16384, output: 4096, temperature: 0.2}
+    manager: {context: 16384, output: 2048, temperature: 0.2}
+memory:
+  candidates: 5
+  sample_size: 3
+  shortlist: 20
+  similarity_threshold: 0.60
+  aggregation_interval: 4
+  cluster_temperature: 0.5
+  trajectory_temperature: 0.5
+  utility_initial: 0.5
+  utility_learning_rate: 0.2
+  accuracy_weight: 0.5
+  content_tokens: 400
+  guide_tokens: 800
+episode:
+  first_steps: 50
+  continuation_steps: 30
+  max_reflections: 2
+  invalid_action_streak: 3
+  recent_steps: 4
+  compress_every_steps: 12
+  summary_tokens: 800
+  evidence_tokens_per_branch: 1000
+evaluation:
+  reflections: true
