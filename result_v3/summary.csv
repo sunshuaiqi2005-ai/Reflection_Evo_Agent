@@ -1,0 +1,9 @@
+experiment,group,train_tasks,test_tasks,correct_tasks,task_accuracy,successful_trajectories,trajectories,total_steps,mean_steps_per_trajectory
+gsm8k_20train_10test,baseline,20,10,9,0.9,26,30,209,6.966666666666667
+gsm8k_20train_10test,evolution,20,10,10,1.0,28,30,201,6.7
+bbh_20train_10test,baseline,20,10,7,0.7,17,30,179,5.966666666666667
+bbh_20train_10test,evolution,20,10,8,0.8,19,30,186,6.2
+gsm8k_40train_20test,baseline,40,20,17,0.85,46,60,440,7.333333333333333
+gsm8k_40train_20test,evolution,40,20,19,0.95,48,60,425,7.083333333333333
+bbh_40train_20test_rerun,baseline,40,20,19,0.95,43,60,259,4.316666666666666
+bbh_40train_20test_rerun,evolution,40,20,19,0.95,42,60,289,4.816666666666666
